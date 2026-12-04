@@ -71,7 +71,7 @@ C
       PARAMETER (MXTMP=50)
       LOGICAL LDEBUG,LNUMB,LSTONE,LIF
       CHARACTER CEXPRS(LENEX),CTOKEN(20),CLPAR,CRPAR,CBLNK,CTOK*20,
-     >          COMMA,CPLUS,CMINUS,CTIMES,CDIV,CCHAR,CNUMBS*11,COPS*8
+     >          COMMA,CPLUS,CMINUS,CTIMES,CDIV,CCHAR,CNUMBS*11,COPS*14
       EQUIVALENCE (CTOK,CTOKEN)
       INTEGER ITMP(MXTMP),ISTACK(MXSTCK),IOPCOD(MXOPS)
       REAL CONSTS(MXCONS)
@@ -86,7 +86,8 @@ C
       DATA IPRMAP /3,2,1,4,4,4,4,4,4,0,5,5,6,6,8,7/
       DATA CLPAR/'('/,CRPAR/')'/,CBLNK/' '/,CNUMBS/'0123456789.'/,
      >     CPLUS/'+'/,CMINUS/'-'/,CTIMES/'*'/,CDIV/'/'/,
-     >     COPS/'()+-*/, '/,COMMA/','/
+     >     COPS/'()+-*/, <>=!&|'/,COMMA/','/
+
       DATA ILPAR/-10001/,IRPAR/-10002/,MXTOK/20/,ICOMMA/-10003/
 C
 C     SYMBOL        PRECEDENCE RANKING      OP CODE
@@ -105,11 +106,18 @@ C     - (UNARY MINUS)       7               16
 C     *,/                   6               13,14
 C     +,-                   5               11,12
 C     EQ,NE                 4               4,5
+C     ==,!=
+C        /=
 C     LT,LE                 4               8,9
+C     <,<=
 C     GT,GE                 4               6,7
+C     >,>=
 C     NOT                   3               1
+C     !
 C     AND                   2               2
+C     &&
 C     OR                    1               3
+C     ||
 C
 C     THE FOLLOWING ARE CLASSES OF OPERATOR CODES THAT RESULT IN
 C     LOADING OPERANDS.
@@ -252,6 +260,33 @@ C
 C     CHECK FOR THE BLANK CHARACTER, IF BLANK, SKIP TO THE NEXT CHAR.
 C
       IF (CCHAR.EQ.CBLNK) GOTO 50
+C
+C     CHECK FOR SYMBOLIC RELATIONAL AND LOGICAL OPERATORS
+C     (<, <=, >, >=, ==, !=, !, &&, ||).
+C
+      IF (INDEX('<>=!&|',CCHAR).GT.0) THEN
+         ITOKEN=1
+         CTOK=' '
+         CTOKEN(1)=CCHAR
+         ITOKEN=2
+         ICEXP=ICEXP+1
+         IF (ICEXP.LE.LENEX) THEN
+            CCHAR=CEXPRS(ICEXP)
+            IF (INDEX('=&|',CCHAR).GT.0) THEN
+               CTOKEN(2)=CCHAR
+               ITOKEN=3
+               ICEXP=ICEXP+1
+               IF (ICEXP.LE.LENEX) THEN
+                  IF (INDEX('<>=&|',CEXPRS(ICEXP)).GT.0) GOTO 460
+               ENDIF
+            ELSEIF (CTOKEN(1).EQ.'!' .AND.
+     >              INDEX('<>',CCHAR).GT.0) THEN
+               GOTO 460
+            ENDIF
+         ENDIF
+         LNUMB=.FALSE.
+         GOTO 100
+      ENDIF
 C
 C     THIS PORTION OF THE EXPRESSION DOES NOT CONTAIN AN OPERATOR
 C     AS SUCH.  THEREFORE, IT MUST CONTAIN A NUMBER OR A KEYWORD.

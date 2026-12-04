@@ -1,0 +1,40 @@
+# makefile_symbolic_allfunc -- All functionality 
+# 20261113 
+#
+# Uses test_symbolic_ops_allfunc.key
+#
+# NOTE: Negative test cases, test_symbolic_ops_negative.key are unchanged.
+#
+# Usages:
+#
+#    make -f makefile_symbolic_allfunc clean
+#
+#    make -f makefile_symbolic_allfunc nom
+#
+#    make -f makefile_symbolic_allfunc offnom
+#
+
+all : nom offnom
+
+nom : 
+	@echo Test test_symbolic_ops_allfunc Nominal Operation 
+	../../bin/FVSak --keywordfile=test_symbolic_ops_allfunc.key --treedata=akt01.tre
+	grep -v "\-999" test_symbolic_ops_allfunc.sum      > test_symbolic_ops_allfunc.tmp
+	grep -v "\-999" test_symbolic_ops_allfunc.sum.save > test_symbolic_ops_allfunc.tmp.save
+	-diff -w test_symbolic_ops_allfunc.tmp test_symbolic_ops_allfunc.tmp.save
+	rm test_symbolic_ops_allfunc.tmp test_symbolic_ops_allfunc.tmp.save
+	@echo Test nom ended
+
+offnom : 
+	@echo Test test_symbolic_ops_negative Off Nominal Operation 
+	../../bin/FVSak --keywordfile=test_symbolic_ops_negative.key --treedata=akt01.tre
+	grep -v "\-999" test_symbolic_ops_negative.sum      > test_symbolic_ops_negative.tmp
+	grep -v "\-999" test_symbolic_ops_negative.sum.save > test_symbolic_ops_negative.tmp.save
+	-diff -w test_symbolic_ops_negative.tmp test_symbolic_ops_negative.tmp.save
+	rm test_symbolic_ops_negative.tmp test_symbolic_ops_negative.tmp.save
+	@echo Test offnom ended
+
+clean : 
+	rm -rfv test_symbolic_ops_allfunc.out test_symbolic_ops_allfunc.sng test_symbolic_ops_allfunc.sum test_symbolic_ops_allfunc.db test_symbolic_ops_negative.out test_symbolic_ops_negative.sng test_symbolic_ops_negative.sum FVS_Data.db FVSOut.db
+
+# C:/Users/james.garrett/Documents/GitHub/FVS_Relational_Operators/ForestVegetationSimulator/tests/FVSak
