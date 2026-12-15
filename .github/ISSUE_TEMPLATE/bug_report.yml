@@ -1,0 +1,65 @@
+name: 🐛 Bug Report
+description: Report a reproducible error or unexpected behavior
+title: "[Bug]: "
+labels: ["needs-triage", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please read before submitting: We love seeing contributions here.  Because our maintainers
+        split their time across several projects, it may take a little while to triage issues and review pull requests.
+
+        All issues will generally be reviewed on a weekly basis.  Please do not submit a Pull Request
+        for a new feature until the proposal is reviewed and approved by our team.  Pull Requests for approved 
+        issues may need internal testing prior to release.  Thanks in advance for giving us a little runway to review and publish.
+        
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal Reproduction Steps
+      description: Provide exact steps, inputs, or a minimal code snippet that triggers the bug.
+      placeholder: |
+        1. Run command '...'
+        2. Input data '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+      description: What did you expect to happen, and what actually happened?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: source
+    attributes:
+      label: Discovery Source of Bug
+      description: Please identify how the bug was discovered
+      options:
+        - label: AI
+        - label: AI with personal review and validation
+        - label: Direct project impact
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label:  How does this bug impact your work?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: impactLevel
+    attributes:
+      label: Level of impact on your work
+      options:
+        - label: High impact
+        - label: Moderate impact
+        - label: None or Unknown
+    validations:
+      required: true
+ 
