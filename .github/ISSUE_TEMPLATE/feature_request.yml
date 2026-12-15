@@ -1,0 +1,51 @@
+name: 💡 Feature or Enhancement Proposal
+description: Propose a new feature or change (Required before submitting a Pull Request)
+title: "[Proposal]: "
+labels: ["needs-triage", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please read before submitting: We love seeing contributions here.  Because our maintainers
+        split their time across several projects, it may take a little while to triage issues and review pull requests.
+
+        All issues will generally be reviewed on a weekly basis.  Please do not submit a Pull Request
+        for a new feature until the proposal is reviewed and approved by our team.  Pull Requests for approved 
+        issues may need internal testing prior to release.  Thanks in advance for giving us a little runway to review and publish.
+        
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the real-world workflow or domain problem you are facing. Avoid describing the code solution here.
+      placeholder: As a user, I struggle to...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed behavior
+      description: How should this work from a user's perspective?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: willingness
+    attributes:
+      label: Are you willing to implement this if approved?
+      options:
+        - "Yes, I can submit a PR once the design is approved"
+        - "No, I am just suggesting the idea"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I have searched existing issues and confirmed this is not a duplicate.
+          required: true
+        - label: I understand that features adding high maintenance overhead may be declined.
+          required: true
