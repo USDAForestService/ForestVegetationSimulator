@@ -33,15 +33,15 @@ body:
     validations:
       required: true
 
-  - type: checkboxes
+  - type: dropdown
     id: source
     attributes:
       label: Discovery Source of Bug
       description: Please identify how the bug was discovered
       options:
-        - label: AI
-        - label: AI with personal review and validation
-        - label: Direct project impact
+        - AI
+        - AI with personal review and validation
+        - Direct project impact
     validations:
       required: true
 
@@ -52,14 +52,14 @@ body:
     validations:
       required: true
 
-  - type: checkboxes
+  - type: dropdown
     id: impactLevel
     attributes:
       label: Level of impact on your work
       options:
-        - label: High impact
-        - label: Moderate impact
-        - label: None or Unknown
+        - High impact
+        - Moderate impact
+        - None or Unknown
     validations:
       required: true
  

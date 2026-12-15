@@ -1,6 +1,6 @@
 # Welcome
 
-Thank you for your interest in contributing to the **Forest Vegetation Simulator**, an ! We love seeing how the community uses our work.
+Thank you for your interest in contributing to the **Forest Vegetation Simulator**, we love seeing how the community uses our work.
 
 Please note we have updated our contribution guidelines.
 
@@ -40,7 +40,7 @@ To keep the codebase sustainable we generally decline:
 Because automated CI checks are not enabled on this repository, **contributors are responsible for verifying their changes locally** before submitting a PR:
 
 1. **Keep It Small:** Limit your PR to one single issue or logical change.
-2. **Write & Run Tests:** Add tests for any new logic or bug fixes and run the full test suite locally (`See <LINK TO WIKI TESTING>]`)
+2. **Write & Run Tests:** Add tests for any new logic or bug fixes and run the [full test suite](https://github.com/USDAForestService/ForestVegetationSimulator/wiki/Testing) locally
 3. **Match Code Style:** Follow the existing formatting and conventions in the codebase. Do not run auto-formatters across unrelated files.
 4. **Complete the PR Template:** Fill out every section of the Pull Request template—especially the **Domain Impact** summary so our team can review the logic.
 
@@ -48,7 +48,7 @@ Because automated CI checks are not enabled on this repository, **contributors a
 
 ## 💬 Questions & Support
 
-If you have any questions or want to read more, we have an extensive library of documentation, training materials, and key component files (kcp's) available on our [website](https://https://www.fs.usda.gov/managing-land/forest-management/fvs), or just [send us an email](mailto:sm.fs.fvs-support@usda.gov).
+If you have any questions or want to read more, we have an extensive library of documentation, training materials, and key component files (kcp's) available on our [website](https://www.fs.usda.gov/managing-land/forest-management/fvs), or just [send us an email](mailto:sm.fs.fvs-support@usda.gov).
 
 ## Public domain
 

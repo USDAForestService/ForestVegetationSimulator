@@ -9,5 +9,3 @@ Detailed information, such as our workflow policies and directions on building F
 More information, such as training materials, videos, and documents, can be found on our [website](https://www.fs.usda.gov/fvs/index.shtml).
 
 For information on submitting bug reports, feature requests or pull requests, please see our [Contributing Guidelines](./Contributing.md)
-
-![FVS Intro Video](https://user-images.githubusercontent.com/100228553/179036261-bfcc668b-976a-48a3-9b6e-4e193c17e948.mp4)
